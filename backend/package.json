@@ -1,0 +1,29 @@
+{
+  "name": "agentops-backend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev:api": "tsx watch src/index.ts",
+    "dev:worker": "tsx watch src/worker.ts",
+    "build": "tsc",
+    "start:api": "node dist/index.js",
+    "start:worker": "node dist/worker.js"
+  },
+  "dependencies": {
+    "@clickhouse/client": "^1.9.0",
+    "@fastify/cors": "^10.0.1",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.2.0",
+    "ioredis": "^5.4.2",
+    "pg": "^8.13.1",
+    "sql.js": "^1.17.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "@types/sql.js": "^1.16.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

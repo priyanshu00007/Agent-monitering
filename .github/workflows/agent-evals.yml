@@ -1,0 +1,21 @@
+name: AgentOps Prompt Regression Gate
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  eval-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run AgentOps Eval CLI
+        run: |
+          cd cli && npm ci
+          npm run eval -- \
+            --endpoint "${{ vars.AGENTOPS_API_URL }}" \
+            --dataset "${{ vars.GOLDEN_DATASET_ID }}" \
+            --prompt-version "${{ vars.CANDIDATE_PROMPT_VERSION_ID }}" \
+            --min-pass-rate 0.80
